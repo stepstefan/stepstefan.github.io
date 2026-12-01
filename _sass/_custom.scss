@@ -548,6 +548,14 @@ button:focus-visible,
   margin: 0 0 0.35rem;
 }
 
+// Links inside running CV text are underlined, like the contact links, so they
+// do not depend on colour alone.
+.cv .cv-entry-summary a,
+.cv .cv-highlights a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .cv .cv-project {
   font-family: "Roboto", sans-serif;
   font-size: 1rem;

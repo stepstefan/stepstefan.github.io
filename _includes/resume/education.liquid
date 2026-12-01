@@ -32,7 +32,16 @@
           <p class="cv-entry-summary">GPA {{ content.score }}</p>
         {% endif %}
         {% if content.thesis and content.thesis != '' %}
-          <p class="cv-entry-summary">Thesis: {{ content.thesis }}</p>
+          <p class="cv-entry-summary">
+            Thesis: {{ content.thesis }}
+            {% for link in content.links %}
+              <span aria-hidden="true">·</span>
+              <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+            {% endfor %}
+          </p>
+        {% endif %}
+        {% if content.thesisSummary and content.thesisSummary != '' %}
+          <p class="cv-entry-summary">{{ content.thesisSummary }}</p>
         {% endif %}
         {% if content.courses %}
           <ul class="cv-highlights">
