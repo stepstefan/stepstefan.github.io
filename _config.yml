@@ -7,7 +7,7 @@ first_name: Stefan
 middle_name:
 last_name: Stepanovic
 contact_note:
-description: "Senior research engineer at Cr3ate.AI working on 3D vision: structure from motion, neural rendering and Gaussian Splatting, from research to shipped product."
+description: "Senior research engineer at Cr3ate.AI. Works where geometry, optimization and learning meet: 3D reconstruction, neural rendering and AI agents, from research to shipped product."
 footer_text:
 keywords:
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)

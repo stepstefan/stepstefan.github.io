@@ -572,8 +572,11 @@ button:focus-visible,
   font-weight: 400;
 }
 
-@media (max-width: 359.98px) {
+// On phones a skill name moves to the next line as a whole. Only a name wider
+// than the column itself may break inside.
+@media (max-width: 479.98px) {
   .cv .skills-table .skill {
+    display: inline-block;
     white-space: normal;
   }
 }
