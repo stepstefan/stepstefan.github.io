@@ -1,0 +1,65 @@
+% CV template, compiled with lualatex. The body is generated from assets/json/resume.json
+% by resume_to_tex.py. Typefaces match the website: Roboto and Roboto Slab (see fonts/).
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Roboto}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]
+\newfontfamily\headfont{RobotoSlab}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-SemiBold]
+\usepackage[a4paper,top=12mm,bottom=15mm,left=15mm,right=15mm,footskip=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={%%NAME%% - CV},pdfauthor={%%NAME%%},pdfsubject={Curriculum vitae},pdflang={en-GB}]{hyperref}
+
+\definecolor{accent}{HTML}{3A6B35}
+\definecolor{muted}{HTML}{5F6368}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\emergencystretch=2em
+
+% Footer: name, date of this version, page x of y
+\makeatletter
+\def\@oddfoot{\footnotesize\color{muted}%%NAME%% \textperiodcentered{} CV\hfill Updated %%UPDATED%% \textperiodcentered{} Page \thepage{} of \pageref{cv:last}}
+\let\@evenfoot\@oddfoot
+\makeatother
+
+% Links inside running text are underlined so they are visible on paper too
+\newcommand{\cvlink}[2]{\href{#1}{\underline{\smash{#2}}}}
+\newcommand{\cvsep}{\hspace{0.5em}\textbullet\hspace{0.5em}}
+% Start a new page if less than the given height is left, so headings are not stranded
+\newcommand{\need}[1]{\par\begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal\ifdim\dimen0<#1\relax\newpage\fi\endgroup}
+
+% name, title, three contact lines (set to the right of the name)
+\newcommand{\cvheader}[5]{%
+  \begin{minipage}[b]{0.42\linewidth}\raggedright
+    {\headfont\fontsize{24}{26}\selectfont\mbox{#1}}\par\vspace{4pt}
+    {\headfont\large\bfseries\color{accent}#2}\par
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.56\linewidth}\raggedleft\small
+    #3\par\vspace{1.5pt}#4\par\vspace{1.5pt}#5\par
+  \end{minipage}\par\vspace{8pt}}
+\newcommand{\cvsummary}[1]{#1\par}
+
+\renewcommand{\section}[1]{\need{3.5\baselineskip}\vspace{8pt}{\headfont\large\bfseries\color{accent}#1}\par\vspace{-6pt}{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{0pt}\nopagebreak}
+
+% title, organisation, dates
+\newcommand{\cventry}[3]{\need{4\baselineskip}\vspace{5pt}\begin{tabularx}{\linewidth}{@{}X@{\hspace{1em}}r@{}}
+  {\headfont\bfseries #1} & \small\color{muted}\begin{tabular}[t]{@{}r@{}}#3\end{tabular} \\
+\end{tabularx}\par\nopagebreak\vspace{-1pt}{\color{accent}#2}\par\nopagebreak\vspace{2pt}}
+% an entry with no organisation line
+\newcommand{\cventryplain}[2]{\need{3\baselineskip}\vspace{5pt}\begin{tabularx}{\linewidth}{@{}X@{\hspace{1em}}r@{}}
+  {\headfont\bfseries #1} & \small\color{muted}#2 \\
+\end{tabularx}\par\nopagebreak\vspace{1pt}}
+\newcommand{\cvnote}[1]{#1\par\vspace{2pt}}
+% a note that may hold several links: ragged, so a line can end before a link
+\newcommand{\cvnoteragged}[1]{{\raggedright #1\par}\vspace{2pt}}
+\newcommand{\cvproject}[1]{\need{3\baselineskip}\vspace{4pt}\textbf{#1}\par\nopagebreak\vspace{1pt}}
+
+\newenvironment{cvitems}{\begin{list}{\textbullet}{\setlength{\leftmargin}{1.2em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.6em}\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}}}{\end{list}}
+\newenvironment{cvtable}{\vspace{4pt}\tabularx{\linewidth}{@{}p{0.26\linewidth}@{\hspace{1em}}X@{}}}{\endtabularx\par}
+
+\begin{document}
+\fontsize{9.3pt}{12.1pt}\selectfont
+%%BODY%%
+\label{cv:last}
+\end{document}

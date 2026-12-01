@@ -127,7 +127,18 @@ All CV content lives in `assets/json/resume.json` — never hardcode CV content 
 The JSON follows the JSONResume schema. Sections rendered: `basics`, `work`, `education`, `volunteer`, `talks`, `skills`, `languages`.
 
 Work entries use a nested `projects` array (non-standard extension Stefan added) — preserve this structure.
+Other non-standard fields in use: a `summary` line on work, education, volunteer and talks entries, a `links` list (`[{label, url}]`) on talks and education entries, `thesisSummary` on education entries, and inline `<a href>` links inside summaries and highlights.
 Work entries may also carry an optional `periods` array (`[{startDate, endDate}]`, another non-standard extension) for split date ranges; `_includes/resume/work.liquid` renders one date badge per period.
+
+## PDF CV
+
+`assets/pdf/CV_Stefan_Stepanovic.pdf` is generated from `assets/json/resume.json` and is never edited by hand.
+
+**After every change to `resume.json`, run `tools/cv/build.sh` and commit the rebuilt PDF in the same change.** Nothing rebuilds it automatically and no check catches a stale PDF, so skipping this step makes the site and the PDF disagree.
+
+- The generator is `tools/cv/resume_to_tex.py`. A new kind of field in `resume.json` needs a matching change there, or it will be missing from the PDF.
+- `tools/cv/check_pdf_text.py` fails if any text from `resume.json` is missing from the PDF. `build.sh` runs it when the Python package `pymupdf` is installed.
+- `resume.json` is itself served by the site, so everything in it is public.
 
 ## What NOT to touch
 

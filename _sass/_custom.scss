@@ -580,8 +580,8 @@ button:focus-visible,
   font-weight: 400;
 }
 
-// On phones a skill name moves to the next line as a whole. Only a name wider
-// than the column itself may break inside.
+// On narrow phones each skill keyword moves to the next line as a whole. Only a
+// keyword wider than the column itself may break inside.
 @media (max-width: 479.98px) {
   .cv .skills-table .skill {
     display: inline-block;
@@ -652,7 +652,7 @@ button:focus-visible,
     max-width: 100%;
   }
 
-  // Same depth as the theme's own badge rule, which uses !important
+  // More specific than the theme's own badge rule, and !important like it, so it wins
   .cv .card .list-group-item .badge.cv-date {
     padding: 0;
     border: 0 !important;
@@ -664,6 +664,12 @@ button:focus-visible,
   .cv-header a {
     color: var(--global-text-color) !important;
     text-decoration: none !important;
+  }
+
+  // Links inside running text keep their underline on paper, where colour is lost
+  .cv .cv-entry-summary a,
+  .cv .cv-highlights a {
+    text-decoration: underline !important;
   }
 
   .cv-contacts a[href^="http"]::after {
