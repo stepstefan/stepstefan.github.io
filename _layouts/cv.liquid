@@ -16,10 +16,8 @@ layout: default
             target="_blank"
             rel="noopener noreferrer"
             class="float-right"
-            aria-label="Download CV as PDF"
-            title="Download CV as PDF"
           >
-            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <i class="fa-solid fa-file-pdf"></i>
           </a>
         {% endif %}
       </h1>
@@ -55,12 +53,14 @@ layout: default
     </article>
   </div>
 {% else %}
+  {% assign basics = site.data.resume.basics %}
   <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
+    <header class="post-header cv-header">
+      <div class="cv-header-top">
+        <h1 class="post-title cv-name" data-toc-skip>{{ basics.name | default: page.title }}</h1>
         {% if page.cv_pdf %}
           <a
+            class="cv-pdf-button"
             {% if page.cv_pdf contains '://' %}
               href="{{ page.cv_pdf }}"
             {% else %}
@@ -68,17 +68,13 @@ layout: default
             {% endif %}
             target="_blank"
             rel="noopener noreferrer"
-            class="float-right"
-            aria-label="Download CV as PDF"
-            title="Download CV as PDF"
           >
             <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            Download PDF
           </a>
         {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
-      {% endif %}
+      </div>
+      {% include resume/basics.liquid %}
     </header>
 
     <article>
@@ -89,19 +85,24 @@ layout: default
               {% continue %}
             {% endunless %}
           {% endif %}
-          {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium" id="{{ data[0] }}">
-              {% if data[0] == 'talks' %}
-                Talks and Conferences
-              {% else %}
-                {{ data[0] | capitalize }}
-              {% endif %}
-            </h3>
+          {% if data[0] == 'meta' or data[0] == 'basics' or data[1].size == 0 %} {% continue %} {% endif %}
+          <section class="card mt-3 p-3" aria-labelledby="{{ data[0] }}">
+            <h2 class="card-title" id="{{ data[0] }}">
+              {% case data[0] %}
+                {% when 'work' %}
+                  Experience
+                {% when 'volunteer' %}
+                  Teaching and community
+                {% when 'talks' %}
+                  Talks and Conferences
+                {% when 'languages' %}
+                  Spoken languages
+                {% else %}
+                  {{ data[0] | capitalize }}
+              {% endcase %}
+            </h2>
             <div>
               {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
                 {% when 'education' %}
                   {% include resume/education.liquid %}
                 {% when 'work' %}
@@ -130,7 +131,7 @@ layout: default
 
               {% endcase %}
             </div>
-          </div>
+          </section>
         {% endfor %}
       </div>
     </article>
