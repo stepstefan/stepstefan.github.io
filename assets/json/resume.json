@@ -22,7 +22,7 @@
         "url": "https://github.com/stepstefan"
       }
     ],
-    "summary": "Senior research engineer in 3D vision with 5+ years of industrial R&D. Designed and maintain a structure-from-motion pipeline that scales to multiple city blocks and reconstructs 60k images in 12 hours on a single desktop GPU. Built a real-time neural rendering system (HD, 30 FPS) from scratch and shipped it to a customer. Now working on AI agents that reason over captured 3D scenes."
+    "summary": "Senior research engineer with 5+ years of industrial R&D, taking machine learning and 3D vision systems from research to shipped product. Designed and maintain a structure-from-motion pipeline that scales to multiple city blocks and reconstructs 60k images in 12 hours on a single desktop GPU. Built a real-time neural rendering system (HD, 30 FPS) from scratch and shipped it to a customer. Now working on AI agents that reason over captured 3D scenes."
   },
   "work": [
     {
@@ -31,6 +31,7 @@
       "url": "https://cr3ate.ai",
       "startDate": "2021-11",
       "endDate": "Present",
+      "summary": "Cr3ate.AI builds a platform for 3D reconstruction and spatial intelligence, for industries from film and TV to construction. Joined as one of the first five employees in a junior role, and progressed to mid-level in 2023 and senior in 2025. In a company of eight, the role spans proprietary research and product engineering: every successful research result went into the product.",
       "projects": [
         {
           "name": "Structure from motion and 3D reconstruction",
@@ -46,27 +47,27 @@
           "highlights": [
             "Built the company's real-time neural rendering system from scratch, with photorealistic renders of captured scenes in HD at 30 FPS. Shipped the first MVP to a customer.",
             "Integrated the renderer into Unreal Engine as a plugin with streaming to mobile devices, and delivered the first public demo of the technology on captures of Seattle.",
-            "Improved Gaussian Splatting rendering of views far from the captured images, by distilling corrections from generative image and video models. Also researched densification strategies, both published and proprietary."
+            "Improved Gaussian Splatting rendering of views far from the captured images, by distilling corrections from generative image and video models. Also researched densification strategies, both from the literature and developed in-house."
           ]
         },
         {
           "name": "Scene understanding and spatial intelligence",
           "highlights": [
             "Brought semantic understanding to reconstructed 3D scenes and shipped open-vocabulary segmentation as a product feature.",
-            "Working on R&D for the company's spatial intelligence product: AI agents that reason over captured 3D scenes. Prototyped and showcased it on a scan of a residential home under construction."
+            "Working on R&D for the company's spatial intelligence product: AI agents that reason over captured 3D scenes, built on LLMs and vision-language models. Helped design and build the in-house agent harness, and prototyped and showcased the agents on a scan of a residential home under construction."
           ]
         },
         {
           "name": "Mentorship and hiring",
           "highlights": [
             "Designed the assignments and conducted the interviews for four intern hiring rounds.",
-            "Defined and supervised four research internships across neural rendering and Gaussian Splatting. One, a six-month project on generative 3D diffusion models, was run as a research collaboration with international 3D experts."
+            "Defined and supervised four research internships across neural rendering and Gaussian Splatting. One, a six-month project on generative 3D diffusion models, was run as a research collaboration with international 3D experts and became the intern's BSc thesis."
           ]
         },
         {
           "name": "Customer and product work",
           "highlights": [
-            "Made the C++ pipeline releasable as a product, with Python bindings, Docker packaging and internal quality metrics.",
+            "Made the C++ pipeline releasable as a product, with Python bindings, Docker packaging, model deployment and internal quality metrics.",
             "Work directly with customers: support and feature planning for existing accounts, tailored demos for prospects.",
             "Co-led the company's exhibition at INTERGEO 2026, the leading geospatial conference: presented the product line to industry attendees and assessed market demand for 3D reconstruction and spatial intelligence."
           ]
@@ -75,10 +76,11 @@
     },
     {
       "name": "École polytechnique fédérale de Lausanne (EPFL)",
-      "position": "Research Fellow, Visual Intelligence Lab (Prof. Amir Zamir)",
+      "position": "Summer@EPFL Fellow, Visual Intelligence Lab (Prof. Amir Zamir)",
       "url": "https://vilab.epfl.ch/",
       "startDate": "2021-07",
       "endDate": "2021-11",
+      "summary": "Summer@EPFL is a competitive summer research fellowship of EPFL's School of Computer and Communication Sciences for bachelor's and master's students.",
       "projects": [
         {
           "name": "Multi-task representation learning",
@@ -118,7 +120,8 @@
       "area": "Theoretical Mathematics",
       "studyType": "Master of Science",
       "startDate": "2026",
-      "endDate": "Present"
+      "endDate": "Present",
+      "summary": "Part-time alongside full-time work, pursued out of personal interest in the field."
     },
     {
       "institution": "University of Belgrade, Faculty of Electrical Engineering",
@@ -135,18 +138,18 @@
     {
       "organization": "PSIML (Practical Seminar in Machine Learning)",
       "url": "https://psiml.pfe.rs/",
-      "position": "Organizer",
+      "position": "Organizer, Lecturer and Mentor",
       "startDate": "2022",
       "endDate": "Present",
-      "summary": "A highly selective ten-day machine learning summer school that has trained the region's top university students for over a decade. Also a lecturer and mentor for computer vision projects."
+      "summary": "Member of the organizing committee of a ten-day machine learning summer school for university students. Define the selection criteria, interview and select applicants, and plan the programme and agenda. Teach the computer vision courses and mentor participant projects, mostly in computer vision."
     },
     {
       "organization": "PFE Science and Engineering Center",
       "url": "https://pfe.rs/en/",
-      "position": "Lecturer and Mentor",
+      "position": "Organizer, Lecturer and Mentor",
       "startDate": "2019",
       "endDate": "Present",
-      "summary": "A non-profit that runs free summer camps for motivated high school students from Serbia and the neighboring region, with hands-on teaching in physics, robotics, computer science and machine learning."
+      "summary": "Help run free camps for motivated high school students from Serbia and the region: select applicants and plan the camps. Teach fundamentals (mathematics, physics, signal and image processing, electric circuits) and specialised courses in machine learning and computer vision. Mentor student projects in computer vision, robotics and signal processing."
     }
   ],
   "talks": [
@@ -167,10 +170,16 @@
     {
       "name": "Unreal Day – Epic Games",
       "url": "https://sga.rs/en/unreal-day-2023/",
+      "links": [
+        {
+          "label": "Programme (PDF)",
+          "url": "https://sga.rs/wp-content/uploads/SGA-UE-Day-23-Agenda-WEB.pdf"
+        }
+      ],
       "date": "2023-10",
       "location": "Belgrade, Serbia",
       "title": "Real-time Photorealistic Rendering of Unbounded Scenes",
-      "summary": "Main-stage talk on large-scale 3D mapping with photorealistic neural rendering, served in real time in Unreal Engine."
+      "summary": "Co-presented main-stage talk on large-scale 3D mapping with photorealistic neural rendering, served in real time in Unreal Engine."
     }
   ],
   "skills": [
@@ -180,15 +189,22 @@
     },
     {
       "name": "Machine learning",
-      "keywords": ["Deep learning", "Diffusion models", "Agentic systems"]
+      "keywords": [
+        "Diffusion models",
+        "LLM agents",
+        "Vision-language models",
+        "Multi-task learning",
+        "Open-vocabulary segmentation",
+        "Depth estimation"
+      ]
     },
     {
       "name": "3D vision and optimization",
-      "keywords": ["Structure from motion", "Bundle adjustment", "Neural rendering", "Gaussian Splatting"]
+      "keywords": ["Structure from motion", "Bundle adjustment", "3D reconstruction", "Camera calibration", "Neural rendering", "Gaussian Splatting"]
     },
     {
       "name": "Frameworks and tools",
-      "keywords": ["PyTorch", "Ceres", "Eigen", "pybind11", "Docker", "Git", "Linux", "CMake"]
+      "keywords": ["PyTorch", "ONNX", "TensorRT", "Claude API", "Ceres", "Eigen", "pybind11", "Unreal Engine", "Docker", "CMake"]
     }
   ],
   "languages": [

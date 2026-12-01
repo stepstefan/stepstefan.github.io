@@ -22,6 +22,10 @@
             {% else %}
               {{ content.name }}
             {% endif %}
+            {% for link in content.links %}
+              <span aria-hidden="true">·</span>
+              <a href="{{ link.url }}">{{ link.label }}</a>
+            {% endfor %}
           </p>
         {% else %}
           <h3 class="cv-entry-title" data-toc-skip>{{ content.name }}</h3>

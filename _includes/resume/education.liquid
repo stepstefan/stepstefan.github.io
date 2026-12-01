@@ -25,6 +25,9 @@
             {{ content.institution }}
           {% endif %}
         </p>
+        {% if content.summary and content.summary != '' %}
+          <p class="cv-entry-summary">{{ content.summary }}</p>
+        {% endif %}
         {% if content.score and content.score != '' %}
           <p class="cv-entry-summary">GPA {{ content.score }}</p>
         {% endif %}
