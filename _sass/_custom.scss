@@ -128,8 +128,6 @@ html[data-theme="dark"] .repositories .card {
   font-weight: 500;
   color: var(--global-theme-color);
   margin: 0.25rem 0 1.25rem;
-  padding-left: 0.75rem;
-  border-left: 3px solid var(--global-theme-color);
   line-height: 1.4;
 }
 
@@ -199,4 +197,141 @@ blockquote {
       width: 38%;
     }
   }
+}
+
+// ─────────────────────────────────────────────
+// Anchors — keep section links and focused elements clear of the fixed navbar
+// ─────────────────────────────────────────────
+html {
+  scroll-padding-top: 76px;
+}
+
+// The line above already keeps anchors and focused links clear of the fixed navbar,
+// so the theme's own per-heading offset would count twice.
+body.fixed-top-nav {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: 0;
+  }
+}
+
+// ─────────────────────────────────────────────
+// CV — section sidebar: readable size, brand focus colour, hidden where it would squeeze the text
+// ─────────────────────────────────────────────
+#toc-sidebar .nav-link {
+  font-size: 0.875rem;
+
+  &:focus {
+    color: var(--global-theme-color);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .row > [class*="col-"]:has(> #toc-sidebar) {
+    display: none;
+  }
+
+  .row > [class*="col-"]:has(> #toc-sidebar) + [class*="col-"],
+  .row > [class*="col-"]:has(+ [class*="col-"] > #toc-sidebar) {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+// ─────────────────────────────────────────────
+// Controls — opaque navbar, full-size tap targets, visible focus, skip link
+// ─────────────────────────────────────────────
+.navbar {
+  opacity: 1;
+}
+
+.navbar-toggler {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.navbar .navbar-brand.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  // 43px: the height of the nav links, so the bar stays 60px tall
+  min-height: 2.6875rem;
+
+  i {
+    font-size: 1.35rem;
+  }
+}
+
+#light-toggle {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+}
+
+// One visible focus ring for every control, in the brand colour
+a:focus-visible,
+button:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background-color: var(--global-bg-color);
+  color: var(--global-theme-color);
+  font-weight: 500;
+
+  &:focus {
+    top: 0.5rem;
+  }
+}
+
+// Open phone menu: underline only as wide as the word
+@media (max-width: 575.98px) {
+  .navbar .navbar-nav .nav-item.active > .nav-link {
+    display: inline-block;
+  }
+}
+
+// Contact list on the landing page: one icon column, even rows
+.profile .contact-icons .social-icon-row {
+  display: flex;
+  align-items: center;
+  min-height: 1.85rem;
+  margin-bottom: 0;
+
+  i {
+    display: inline-block;
+    width: 1rem;
+    text-align: center;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.85rem;
+  }
+}
+
+// CV sub-headings are not links, so they are not underlined
+.cv ul.items u {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+// ─────────────────────────────────────────────
+// CV on small phones — long values wrap instead of being cut off
+// ─────────────────────────────────────────────
+.cv .table-cv-map td.text {
+  overflow-wrap: anywhere;
 }
