@@ -346,6 +346,52 @@ button:focus-visible,
   }
 }
 
+// Selected work: one row per item, title beside a short description
+.selected-work {
+  clear: both;
+  padding-top: 3rem;
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .selected-work-row {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  p {
+    max-width: 68ch;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 767.98px) {
+    .selected-work-row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.35rem;
+    }
+  }
+}
+
 @media (min-width: 576px) {
   .profile.float-left {
     width: clamp(168px, 20%, 234px);

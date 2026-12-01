@@ -6,6 +6,7 @@ subtitle: Senior research engineer @ Cr3ate.AI
 description: "Senior research engineer at Cr3ate.AI. Works where geometry, optimization and learning meet: 3D reconstruction, neural rendering and AI agents, from research to shipped product."
 head_title: "Stefan Stepanovic | Senior Research Engineer"
 actions: true
+selected_work: true # shows the items in _data/selected_work.yml under the bio
 
 profile:
   align: left
@@ -31,8 +32,8 @@ social_bottom: false # includes social icons at the bottom of the page
 
 I like problems where geometry, optimization and learning meet. So far that has mostly meant 3D: structure from motion, neural rendering and Gaussian Splatting, from early research through to shipped product.
 
-Lately my work is on agents that reason over real-world scenes, and on the side I explore generative models of large, unbounded scenes. Both come down to models that understand 3D worlds at scale.
+Lately my work is on agents that reason over real-world scenes, and I'm interested in generative models of large, unbounded scenes. Both come down to models that understand 3D worlds at scale.
 
 Outside of work I help organize PSIML, a machine learning summer school, and study theoretical mathematics at the University of Belgrade.
 
-I'm always glad to talk about 3D, agents and machine learning more broadly, and I'm open to research collaborations and speaking invitations. Email is the best way to reach me.
+Email is the best way to reach me.
