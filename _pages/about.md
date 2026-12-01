@@ -2,10 +2,13 @@
 layout: about
 title: about
 permalink: /
+description: "Senior research engineer at Cr3ate.AI working on 3D vision: structure from motion, neural rendering and Gaussian Splatting, from research to shipped product."
+head_title: "Stefan Stepanovic | Senior Research Engineer, 3D vision"
 
 profile:
   align: left
   image: profile.jpg
+  alt: Portrait of Stefan Stepanovic
   image_circular: false # crops the image to make it circular
   more_info:
   social: true

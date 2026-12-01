@@ -16,8 +16,10 @@ layout: default
             target="_blank"
             rel="noopener noreferrer"
             class="float-right"
+            aria-label="Download CV as PDF"
+            title="Download CV as PDF"
           >
-            <i class="fa-solid fa-file-pdf"></i>
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
           </a>
         {% endif %}
       </h1>
@@ -67,8 +69,10 @@ layout: default
             target="_blank"
             rel="noopener noreferrer"
             class="float-right"
+            aria-label="Download CV as PDF"
+            title="Download CV as PDF"
           >
-            <i class="fa-solid fa-file-pdf"></i>
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
           </a>
         {% endif %}
       </h1>
@@ -86,9 +90,8 @@ layout: default
             {% endunless %}
           {% endif %}
           {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <a class="anchor" id="{{ data[0] }}"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">
+            <h3 class="card-title font-weight-medium" id="{{ data[0] }}">
               {% if data[0] == 'talks' %}
                 Talks and Conferences
               {% else %}
