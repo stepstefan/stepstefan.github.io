@@ -36,7 +36,7 @@
         {
           "name": "Structure from motion and 3D reconstruction",
           "highlights": [
-            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks, and reconstructs 60k images in 3D in 12 hours on a single desktop GPU.",
+            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks (<a href=\"https://cr3ate.ai/marketing-gallery\">gallery</a>), and reconstructs 60k images in 3D in 12 hours on a single desktop GPU.",
             "Extended the pipeline to a wide range of industrial and commercial cameras and 3D scanners, across driving, handheld, aerial, drone and mixed captures.",
             "Scaled bundle adjustment with clustering algorithms and GPU-based solvers, which made SfM an order of magnitude faster.",
             "Made the classical pipeline more robust with deep learning: learned mapping, camera calibration, gravity alignment and depth estimation."
@@ -67,7 +67,7 @@
         {
           "name": "Customer and product work",
           "highlights": [
-            "Made the C++ pipeline releasable as a product, with Python bindings, Docker packaging, model deployment and internal quality metrics.",
+            "Made the C++ pipeline <a href=\"https://cr3ate.ai/sdk\">releasable as a product</a>, with Python bindings, Docker packaging, model deployment and internal quality metrics.",
             "Work directly with customers: support and feature planning for existing accounts, tailored demos for prospects.",
             "Co-led the company's exhibition at INTERGEO 2026, the leading geospatial conference: presented the product line to industry attendees and assessed market demand for 3D reconstruction and spatial intelligence."
           ]
@@ -80,7 +80,7 @@
       "url": "https://vilab.epfl.ch/",
       "startDate": "2021-07",
       "endDate": "2021-11",
-      "summary": "Summer@EPFL is a competitive summer research fellowship of EPFL's School of Computer and Communication Sciences for bachelor's and master's students.",
+      "summary": "<a href=\"https://summer.epfl.ch/\">Summer@EPFL</a> is a competitive summer research fellowship of EPFL's School of Computer and Communication Sciences for bachelor's and master's students.",
       "projects": [
         {
           "name": "Multi-task representation learning",
@@ -131,7 +131,18 @@
       "startDate": "2018",
       "endDate": "2022",
       "score": "9.95/10.00",
-      "thesis": "Reducing complexity of bundle adjustment through partitioning methods"
+      "thesis": "Reducing complexity of bundle adjustment through partitioning methods",
+      "thesisSummary": "Proposed a partitioning method that made bundle adjustment about 3x faster on large problems.",
+      "links": [
+        {
+          "label": "Thesis (PDF, in Serbian)",
+          "url": "/assets/pdf/BSc_Thesis_Stefan_Stepanovic.pdf"
+        },
+        {
+          "label": "Defence slides (PDF, in Serbian)",
+          "url": "/assets/pdf/BSc_Thesis_Slides_Stefan_Stepanovic.pdf"
+        }
+      ]
     }
   ],
   "volunteer": [
@@ -141,7 +152,7 @@
       "position": "Organizer, Lecturer and Mentor",
       "startDate": "2022",
       "endDate": "Present",
-      "summary": "Member of the organizing committee of a ten-day machine learning summer school for university students. Define the selection criteria, interview and select applicants, and plan the programme and agenda. Teach the computer vision courses and mentor participant projects, mostly in computer vision."
+      "summary": "Member of the <a href=\"https://psiml.pfe.rs/team/\">organizing committee</a> of a ten-day machine learning summer school for university students. Define the selection criteria, interview and select applicants, and plan the programme and agenda. Teach the computer vision courses and mentor participant projects, mostly in computer vision."
     },
     {
       "organization": "PFE Science and Engineering Center",
