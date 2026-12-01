@@ -12,7 +12,9 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    {% if page.subtitle %}
+      <p class="desc role-line">{{ page.subtitle }}</p>
+    {% endif %}
   </header>
 
   <article>
@@ -41,7 +43,17 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="clearfix">
+      {{ content }}
+      {% if page.actions %}
+        <p class="profile-actions">
+          <a class="action-primary" href="{{ '/cv/' | relative_url }}">Read the CV</a>
+          {% if site.data.socials.email %}
+            <a class="action-secondary" href="mailto:{{ site.data.socials.email }}">Email me</a>
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
