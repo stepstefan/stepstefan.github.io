@@ -181,6 +181,7 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
+  - tools/
   - vendor
   # Remove blog
   - _posts/
