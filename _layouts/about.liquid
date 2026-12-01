@@ -55,6 +55,31 @@ layout: default
       {% endif %}
     </div>
 
+    {% if page.selected_work and site.data.selected_work %}
+      <section class="selected-work" aria-labelledby="selected-work">
+        <h2 id="selected-work">Selected work</h2>
+        {% for item in site.data.selected_work %}
+          <div class="selected-work-row">
+            <h3>{{ item.title }}</h3>
+            <p>
+              {{ item.text }}
+              {% if item.url %}
+                <a
+                  {% if item.url contains '://' %}
+                    href="{{ item.url }}"
+                  {% else %}
+                    href="{{ item.url | relative_url }}"
+                  {% endif %}
+                >
+                  {{- item.link_label | default: 'More' -}}
+                </a>
+              {% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
       <h2>

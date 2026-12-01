@@ -82,6 +82,7 @@ Read these files first — they are the ground truth for the current state of th
 - `_pages/about.md` — bio text, profile config, social toggle
 - `assets/json/resume.json` — ALL CV data (work, education, volunteer, talks, skills, languages)
 - `_data/socials.yml` — social links and location
+- `_data/selected_work.yml` — the "Selected work" items under the landing page bio; its facts repeat `resume.json`, so change both together
 - `_layouts/about.liquid` — about page structure
 - `_layouts/cv.liquid` — CV page structure
 

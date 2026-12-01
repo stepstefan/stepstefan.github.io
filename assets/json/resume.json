@@ -36,7 +36,7 @@
         {
           "name": "Structure from motion and 3D reconstruction",
           "highlights": [
-            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks (<a href=\"https://cr3ate.ai/marketing-gallery\">gallery</a>), and reconstructs 60k images in 3D in 12 hours on a single desktop GPU.",
+            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks (<a href=\"https://cr3ate.ai/marketing-gallery\">gallery of reconstructions</a>), and reconstructs 60k images in 3D in 12 hours on a single desktop GPU.",
             "Extended the pipeline to a wide range of industrial and commercial cameras and 3D scanners, across driving, handheld, aerial, drone and mixed captures.",
             "Scaled bundle adjustment with clustering algorithms and GPU-based solvers, which made SfM an order of magnitude faster.",
             "Made the classical pipeline more robust with deep learning: learned mapping, camera calibration, gravity alignment and depth estimation."
