@@ -1,0 +1,6 @@
+{%- capture from -%}{% include resume/date.liquid d=include.start %}{%- endcapture -%}
+{%- capture to -%}{% include resume/date.liquid d=include.end %}{%- endcapture -%}
+<span class="badge cv-date">
+  {{- from | strip -}}
+  {%- unless include.single %} – {{ to | strip }}{% endunless -%}
+</span>

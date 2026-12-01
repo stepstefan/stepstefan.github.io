@@ -1,77 +1,45 @@
-<ul class="card-text font-weight-light list-group list-group-flush">
+<ul class="card-text list-group list-group-flush">
   {% assign work = data[1] | sort: 'startDate' | reverse %}
   {% for content in work %}
-    <li class="list-group-item">
-      <div class="row">
-        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
-          {% if content.startDate %}
-            {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
-            {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
-            {% assign date = startDate | append: ' - ' %}
-            {% assign date = date | append: endDate %}
+    <li class="list-group-item cv-entry">
+      <div class="cv-entry-meta">
+        {% if content.periods %}
+          {% assign periods = content.periods | sort: 'startDate' | reverse %}
+          {% for period in periods %}
+            {% include resume/period.liquid start=period.startDate end=period.endDate %}
+          {% endfor %}
+        {% elsif content.startDate %}
+          {% include resume/period.liquid start=content.startDate end=content.endDate %}
+        {% endif %}
+        {% if content.location %}
+          <p class="location">
+            <i class="fa-solid fa-location-dot iconlocation" aria-hidden="true"></i>
+            {{ content.location }}
+          </p>
+        {% endif %}
+      </div>
+      <div class="cv-entry-body">
+        <h3 class="cv-entry-title" data-toc-skip>{{ content.position }}</h3>
+        <p class="cv-entry-org">
+          {% if content.url %}
+            <a href="{{ content.url }}">{{ content.name }}</a>
           {% else %}
-            {% assign date = '' %}
+            {{ content.name }}
           {% endif %}
-          <table class="table-cv">
-            <tbody>
-              {% if content.periods %}
-                {% assign periods = content.periods | sort: 'startDate' | reverse %}
-                {% for period in periods %}
-                  {% assign periodStart = period.startDate | split: '-' | slice: 0, 2 | join: '.' %}
-                  {% assign periodEnd = period.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
-                  <tr>
-                    <td>
-                      <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px">
-                        {{ periodStart }} - {{ periodEnd }}
-                      </span>
-                    </td>
-                  </tr>
-                {% endfor %}
-              {% else %}
-                <tr>
-                  <td>
-                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px"> {{ date }} </span>
-                  </td>
-                </tr>
-              {% endif %}
-              {% if content.location %}
-                <tr>
-                  <td>
-                    <p class="location">
-                      <i class="fa-solid fa-location-dot iconlocation"></i>
-                      {{ content.location }}
-                    </p>
-                  </td>
-                </tr>
-              {% endif %}
-            </tbody>
-          </table>
-        </div>
-        <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
-          <h6 class="title font-weight-bold ml-1 ml-md-4">
-            <a href="{{ content.url }}">{{ content.position }}</a>
-          </h6>
-          <h6 class="font-weight-bold ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.name }}</h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem; font-style: italic">{{ content.summary }}</h6>
-          {% if content.projects %}
-            <ul class="items">
-              {% for project in content.projects %}
-                <li>
-                  <u>{{ project.name }}</u>
-                  {% if project.highlights %}
-                    <ul>
-                      {% for highlight in project.highlights %}
-                        <li>
-                          <span class="item">{{ highlight }}</span>
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-                </li>
+        </p>
+        {% if content.summary and content.summary != '' %}
+          <p class="cv-entry-summary">{{ content.summary }}</p>
+        {% endif %}
+        {% for project in content.projects %}
+          <h4 class="cv-project" data-toc-skip>{{ project.name }}</h4>
+          {% if project.highlights %}
+            <ul class="cv-highlights">
+              {% for highlight in project.highlights %}
+                <li>{{ highlight }}</li>
               {% endfor %}
             </ul>
           {% endif %}
-        </div>
+        {% endfor %}
       </div>
     </li>
   {% endfor %}

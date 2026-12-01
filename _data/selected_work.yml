@@ -1,0 +1,17 @@
+# "Selected work" on the landing page. Every fact here also appears in assets/json/resume.json:
+# when a figure changes there, change it here too.
+# Optional per item: url and link_label (a public page, programme or PDF).
+- title: City-scale structure from motion
+  text: "Designed and maintain Cr3ate.AI's SfM pipeline: 60k images reconstructed in 12 hours on a single desktop GPU."
+  url: https://cr3ate.ai/marketing-gallery
+  link_label: Gallery of reconstructions
+- title: Real-time neural rendering
+  text: "Built the rendering system from scratch (HD, 30 FPS), shipped it to a customer and integrated it into Unreal Engine."
+  url: https://sga.rs/wp-content/uploads/SGA-UE-Day-23-Agenda-WEB.pdf
+  link_label: Talk programme, Unreal Day 2023
+- title: Agents over 3D scenes
+  text: "Current R&D: AI agents that reason over captured scenes, built on LLMs and vision-language models."
+- title: Bundle adjustment by partitioning
+  text: "Bachelor thesis: a partitioning method that made bundle adjustment about 3x faster on large problems."
+  url: /assets/pdf/BSc_Thesis_Stefan_Stepanovic.pdf
+  link_label: Thesis PDF, in Serbian

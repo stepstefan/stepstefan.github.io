@@ -1,0 +1,11 @@
+{%- assign d = include.d | append: '' -%}
+{%- assign parts = d | split: '-' -%}
+{%- if d == '' or d == 'Present' -%}
+  Present
+{%- elsif parts.size == 2 -%}
+  {{- d | append: '-01' | date: '%b %Y' -}}
+{%- elsif parts.size == 3 -%}
+  {{- d | date: '%b %Y' -}}
+{%- else -%}
+  {{- d -}}
+{%- endif -%}
