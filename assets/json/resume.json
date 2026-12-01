@@ -22,7 +22,7 @@
         "url": "https://github.com/stepstefan"
       }
     ],
-    "summary": "Senior research engineer with 5+ years in industrial R&D, at the intersection of geometry, optimization and learning. Has taken 3D reconstruction systems from research to shipped product, across large-scale structure from motion, neural rendering and Gaussian Splatting. Currently exploring agents that reason over real-world scenes and the generation of large, unbounded ones."
+    "summary": "Senior research engineer in 3D vision with 5+ years of industrial R&D. Designed and maintain a structure-from-motion pipeline that scales to multiple city blocks and reconstructs 60k images in 12 hours on a single desktop GPU. Built a real-time neural rendering system (HD, 30 FPS) from scratch and shipped it to a customer. Now working on AI agents that reason over captured 3D scenes."
   },
   "work": [
     {
@@ -35,8 +35,8 @@
         {
           "name": "Structure from motion and 3D reconstruction",
           "highlights": [
-            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks or 12 km of road, and reconstructs 60k images in 3D in under a day on a single consumer-level machine.",
-            "Extended it to a wide range of industrial and commercial cameras and 3D scanners, across driving, handheld, aerial, drone and mixed captures.",
+            "Designed and maintain the company's proprietary SfM pipeline. It scales from single objects and indoor spaces to multiple city blocks, and reconstructs 60k images in 3D in 12 hours on a single desktop GPU.",
+            "Extended the pipeline to a wide range of industrial and commercial cameras and 3D scanners, across driving, handheld, aerial, drone and mixed captures.",
             "Scaled bundle adjustment with clustering algorithms and GPU-based solvers, which made SfM an order of magnitude faster.",
             "Made the classical pipeline more robust with deep learning: learned mapping, camera calibration, gravity alignment and depth estimation."
           ]
@@ -45,8 +45,8 @@
           "name": "Neural rendering and Gaussian Splatting",
           "highlights": [
             "Built the company's real-time neural rendering system from scratch, with photorealistic renders of captured scenes in HD at 30 FPS. Shipped the first MVP to a customer.",
-            "Integrated it into Unreal Engine as a plugin with streaming to mobile devices, and delivered the first public demo of the technology on captures of Seattle.",
-            "Improved Gaussian Splatting rendering of views far from the captured ones, by distilling corrections from generative image and video models. Also researched densification strategies, both published and proprietary."
+            "Integrated the renderer into Unreal Engine as a plugin with streaming to mobile devices, and delivered the first public demo of the technology on captures of Seattle.",
+            "Improved Gaussian Splatting rendering of views far from the captured images, by distilling corrections from generative image and video models. Also researched densification strategies, both published and proprietary."
           ]
         },
         {
@@ -67,7 +67,7 @@
           "name": "Customer and product work",
           "highlights": [
             "Made the C++ pipeline releasable as a product, with Python bindings, Docker packaging and internal quality metrics.",
-            "Work directly with customers: support and feature planning for existing ones, tailored demos for prospective ones.",
+            "Work directly with customers: support and feature planning for existing accounts, tailored demos for prospects.",
             "Co-led the company's exhibition at INTERGEO 2026, the leading geospatial conference: presented the product line to industry attendees and assessed market demand for 3D reconstruction and spatial intelligence."
           ]
         }
@@ -155,7 +155,14 @@
       "url": "https://www.intergeo.de/en/",
       "date": "2026-09",
       "location": "Munich, Germany",
-      "summary": "Co-led the company's exhibition."
+      "summary": "Exhibitor. Co-led the company's exhibition and presented the product line to industry attendees."
+    },
+    {
+      "name": "PAISS 2025 (PRAIRIE AI Summer School)",
+      "url": "https://project.inria.fr/paiss/",
+      "date": "2025-09",
+      "location": "Grenoble, France",
+      "summary": "Attendee. A week of lectures and practical sessions on recent advances in AI, held at Inria Grenoble."
     },
     {
       "name": "Unreal Day – Epic Games",
